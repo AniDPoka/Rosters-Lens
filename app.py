@@ -26,27 +26,23 @@ AI_PER_VISIT = 40    # AI uses (questions, charts, suggestions) for one visit
 AI_PER_HOUR = 300    # AI uses for the whole app per hour on the shared key, so nobody can use it all up
 INK, BLUE, MUTED = "#14315c", "#1f5fd6", "#5b7299"   # the whole look uses these three colours plus white
 
-# The "liquid glass" look: soft blue light behind the page, and see-through frosted panels on top of it.
+# The "liquid glass" look: see-through frosted panels with bright white edges, on a plain soft-blue page.
+# No gradients anywhere: every fill is one flat colour, and the glass comes from the see-through white,
+# the blur, the white rim and the light along the top edge.
 STYLE = """
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
 .stApp {
-  background:
-    radial-gradient(820px 600px at 8% -6%, #a8c6ff 0%, transparent 62%),
-    radial-gradient(700px 560px at 100% 18%, #c3d8ff 0%, transparent 60%),
-    radial-gradient(760px 620px at 30% 62%, #d3e3ff 0%, transparent 62%),
-    radial-gradient(980px 720px at 78% 104%, #9dbfff 0%, transparent 60%),
-    #f3f8ff;
-  background-attachment: fixed;
+  background: #e4edfc;
 }
 .stApp, .stApp p, .stApp label, .stApp li, .stApp h1, .stApp h2, .stApp h3, .stApp button, .stApp input,
 .stApp textarea, [data-testid="stMetricValue"], [data-testid="stMetricLabel"] {
-  font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif !important;
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
   color: #14315c;
 }
-.stApp h1 { font-weight: 700; letter-spacing: -0.02em; }
-.stApp h2, .stApp h3 { font-weight: 600; letter-spacing: -0.01em; }
+.stApp h1 { font-weight: 600; letter-spacing: -0.035em; }
+.stApp h2, .stApp h3 { font-weight: 600; letter-spacing: -0.02em; }
 [data-testid="stHeader"], [data-testid="stBottom"], [data-testid="stBottom"] > div { background: transparent; }
 [data-testid="stChatMessageAvatarCustom"], [data-testid="stChatMessage"] [data-testid*="Avatar"] { background: #1f5fd6; color: #ffffff; }
 [data-testid="stChatMessage"] [data-testid*="Avatar"] * { color: #ffffff; }
@@ -65,7 +61,7 @@ STYLE = """
 [class*="st-key-glass"]::before, [data-testid="stSidebar"]::before, [data-testid="stExpander"] details::before,
 [data-testid="stChatMessage"]::before {
   content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; pointer-events: none;
-  background: linear-gradient(135deg, rgba(255,255,255,0.66), rgba(255,255,255,0.30));
+  background: rgba(255,255,255,0.55);
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   backdrop-filter: blur(22px) saturate(170%);
 }
@@ -91,7 +87,7 @@ STYLE = """
 
 .chart-title { font-weight: 700; font-size: 1.05rem; margin: 0 0 0.35rem; }
 .block-container, [data-testid="stMainBlockContainer"] { padding-top: 2.5rem; }
-.stApp h4 { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif !important; color: #14315c; font-weight: 700; }
+.stApp h4 { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important; color: #14315c; font-weight: 700; }
 
 /* buttons, menus and text boxes are small pieces of the same glass */
 .stButton > button, .stDownloadButton > button {
@@ -109,6 +105,10 @@ STYLE = """
   border-radius: 24px; padding: 1.2rem 1.4rem 1.1rem;
 }
 [class*="st-key-glass_pick"] h4 { padding-top: 0; }
+/* the bars (file bar, filter bar, "Add any chart") are clearer glass than the cards: mostly see-through */
+[class*="st-key-glass_databar"]::before, [class*="st-key-glass_bar"]::before, [class*="st-key-glass_maker"]::before {
+  background: rgba(255,255,255,0.16);
+}
 [class*="st-key-glass_databar"] { border-radius: 18px; padding: 0.45rem 0.6rem 0.45rem 1.1rem; }
 [class*="st-key-glass_databar"] p { margin: 0; }
 
@@ -127,14 +127,14 @@ button[aria-label="Copy Vega-Lite spec"] { display: none; }
 /* dropdowns are liquid glass: a frosted box that glows when hovered or open, an arrow that turns over,
    and a frosted list that drops down into place */
 [data-baseweb="select"] > div {
-  background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(255,255,255,0.40)) !important;
+  background: rgba(255,255,255,0.62) !important;
   -webkit-backdrop-filter: blur(14px) saturate(160%); backdrop-filter: blur(14px) saturate(160%);
   border: 1px solid rgba(255,255,255,0.95) !important; border-radius: 14px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 20px -14px rgba(20,49,92,0.45);
   transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
 }
 [data-baseweb="input"], [data-baseweb="base-input"], [data-baseweb="textarea"] {
-  background: linear-gradient(135deg, rgba(255,255,255,0.82), rgba(255,255,255,0.40)) !important;
+  background: rgba(255,255,255,0.62) !important;
   border-color: rgba(255,255,255,0.95) !important; border-radius: 14px !important;
   box-shadow: inset 0 1px 0 rgba(255,255,255,0.95); transition: box-shadow 0.25s ease, border-color 0.25s ease;
 }
@@ -142,7 +142,7 @@ button[aria-label="Copy Vega-Lite spec"] { display: none; }
 [data-baseweb="input"]:focus-within { border-color: rgba(31,95,214,0.45) !important;
   box-shadow: inset 0 1px 0 #ffffff, 0 0 0 4px rgba(31,95,214,0.12); }
 [data-baseweb="select"] > div:hover {
-  background: linear-gradient(135deg, rgba(255,255,255,0.95), rgba(255,255,255,0.60)) !important;
+  background: rgba(255,255,255,0.85) !important;
   box-shadow: inset 0 1px 0 #ffffff, 0 12px 26px -14px rgba(31,95,214,0.50);
 }
 [data-baseweb="select"]:has(input[aria-expanded="true"]) > div {
@@ -150,13 +150,36 @@ button[aria-label="Copy Vega-Lite spec"] { display: none; }
   box-shadow: inset 0 1px 0 #ffffff, 0 0 0 4px rgba(31,95,214,0.12), 0 14px 30px -14px rgba(31,95,214,0.55);
 }
 [data-baseweb="select"] svg { transition: transform 0.3s ease; }
+/* Streamlit 1.67's dropdowns and text boxes are not baseweb boxes, so they get the same glass here */
+[data-testid="stSelectbox"] [role="group"], [data-testid="stMultiSelect"] [data-rac][role="group"],
+[data-testid="stTextInputRootElement"], [data-testid="stTextAreaRootElement"] {
+  background: rgba(255,255,255,0.62); border: 1px solid rgba(255,255,255,0.95); border-radius: 14px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.95), 0 8px 20px -14px rgba(20,49,92,0.45);
+  transition: background 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+[data-testid="stSelectbox"] [role="group"]:hover, [data-testid="stMultiSelect"] [data-rac][role="group"]:hover {
+  background: rgba(255,255,255,0.85); box-shadow: inset 0 1px 0 #ffffff, 0 12px 26px -14px rgba(31,95,214,0.50); }
+[data-testid="stSelectbox"] [role="group"]:focus-within, [data-testid="stMultiSelect"] [data-rac][role="group"]:focus-within,
+[data-testid="stTextInputRootElement"]:focus-within, [data-testid="stTextAreaRootElement"]:focus-within {
+  border-color: rgba(31,95,214,0.45); box-shadow: inset 0 1px 0 #ffffff, 0 0 0 4px rgba(31,95,214,0.12); }
+/* chosen columns in a multi-choice box are small glass chips with blue words */
+[data-testid="stMultiSelect"] [data-tag] { background: rgba(255,255,255,0.85) !important; border: 1px solid #ffffff;
+  border-radius: 999px !important; box-shadow: 0 4px 10px -6px rgba(20,49,92,0.35); }
+[data-testid="stMultiSelect"] [data-tag] span, [data-testid="stMultiSelect"] [data-tag] button { color: #1f5fd6 !important; font-weight: 600; }
+/* the "Add chart" button is clear glass with blue words, like the chosen tab */
+[data-testid="stFormSubmitButton"] > button, [data-testid="stFormSubmitButton"] > button:focus {
+  border-radius: 999px; background: rgba(255,255,255,0.55); border: 1px solid rgba(255,255,255,0.95); color: #1f5fd6;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 14px -8px rgba(20,49,92,0.40); transition: background 0.15s ease;
+}
+[data-testid="stFormSubmitButton"] > button:hover { background: rgba(255,255,255,0.85); border-color: #ffffff; color: #1f5fd6; }
+[data-testid="stFormSubmitButton"] > button p, [data-testid="stFormSubmitButton"] > button span { color: #1f5fd6; font-weight: 600; }
 [data-baseweb="select"]:has(input[aria-expanded="true"]) svg { transform: rotate(180deg); }
 
 /* the drop-down uses "translate" and "scale", not "transform": Streamlit positions the list with
    "transform", so animating that made the list start at the top of the screen and then jump */
 @keyframes rl-drop { from { opacity: 0; translate: 0 -6px; scale: 0.98; } to { opacity: 1; translate: 0 0; scale: 1; } }
 [data-baseweb="popover"] > div, [data-testid="stPopoverBody"], [data-testid="stSelectboxVirtualDropdown"] {
-  background: linear-gradient(160deg, rgba(255,255,255,0.80), rgba(226,236,255,0.55)) !important;
+  background: rgba(255,255,255,0.78) !important;
   -webkit-backdrop-filter: blur(26px) saturate(180%); backdrop-filter: blur(26px) saturate(180%);
   border: 1px solid rgba(255,255,255,0.95); border-radius: 18px;
   box-shadow: inset 0 1px 0 #ffffff, 0 26px 50px -22px rgba(20,49,92,0.45);
@@ -167,13 +190,15 @@ button[aria-label="Copy Vega-Lite spec"] { display: none; }
 [data-testid="stSelectboxVirtualDropdown"] { padding: 4px; overflow: hidden; }
 [data-testid="stSelectboxVirtualDropdown"] [role="listbox"] { background: transparent !important; }
 [data-testid="stSelectboxVirtualDropdown"] [role="option"] {
-  border-radius: 10px; color: #14315c; font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif !important;
+  border-radius: 10px; color: #14315c; font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important;
   transition: background 0.15s ease, padding-left 0.15s ease; }
+/* Streamlit draws its own highlight box inside each row ([data-item-hl]); it is cleared so a row has one layer, not two */
+[data-testid="stSelectboxVirtualDropdown"] [data-item-hl] { background: transparent !important; }
 [data-testid="stSelectboxVirtualDropdown"] [role="option"]:hover,
 [data-testid="stSelectboxVirtualDropdown"] [role="option"][aria-selected="true"] {
   background: rgba(31,95,214,0.10) !important; padding-left: 1.1rem; }
 [data-baseweb="popover"] li { background: transparent; border-radius: 10px; color: #14315c; margin: 1px 0;
-  font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif !important; transition: background 0.15s ease, padding-left 0.15s ease; }
+  font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important; transition: background 0.15s ease, padding-left 0.15s ease; }
 [data-baseweb="popover"] li:hover, [data-baseweb="popover"] li[aria-selected="true"] {
   background: rgba(31,95,214,0.10); padding-left: 1.1rem; }
 
@@ -183,16 +208,20 @@ button[aria-label="Copy Vega-Lite spec"] { display: none; }
 /* the Dashboard / Ask questions tabs are a pill switch. Streamlit's own sliding underline
    (.react-aria-SelectionIndicator) is stretched into the blue pill, so the pill glides between tabs. */
 [data-testid="stTabs"] [role="tablist"] {
-  gap: 4px; padding: 4px; width: fit-content; border-radius: 999px; background: rgba(255,255,255,0.6);
-  border: 1px solid rgba(255,255,255,0.95); box-shadow: 0 10px 22px -16px rgba(20,49,92,0.45); margin-bottom: 0.6rem;
+  gap: 4px; padding: 4px; width: fit-content; border-radius: 999px; background: rgba(255,255,255,0.16);
+  -webkit-backdrop-filter: blur(16px) saturate(160%); backdrop-filter: blur(16px) saturate(160%);
+  border: 1px solid rgba(255,255,255,0.85); box-shadow: 0 10px 22px -16px rgba(20,49,92,0.45); margin-bottom: 0.6rem;
 }
 [data-testid="stTabs"] [role="tab"] {
   position: relative; isolation: isolate; padding: 6px 18px; border-radius: 999px; height: auto; background: transparent;
 }
 [data-testid="stTabs"] [role="tab"] p { font-weight: 600; color: #14315c; transition: color 0.3s ease; }
-[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #ffffff; }
+[data-testid="stTabs"] [role="tab"][aria-selected="true"] p { color: #1f5fd6; }
+/* the chosen tab sits on a clear glass piece (see-through white, white rim, light on the top edge) */
 [data-testid="stTabs"] .react-aria-SelectionIndicator {
-  top: 0; bottom: 0; height: 100% !important; border-radius: 999px; background: #1f5fd6 !important; z-index: -1;
+  top: 0; bottom: 0; height: 100% !important; border-radius: 999px; background: rgba(255,255,255,0.55) !important; z-index: -1;
+  border: 1px solid rgba(255,255,255,0.95); box-sizing: border-box;
+  box-shadow: inset 0 1px 0 #ffffff, 0 6px 14px -8px rgba(20,49,92,0.40);
   transition: translate 0.4s cubic-bezier(0.65, 0, 0.35, 1), width 0.4s cubic-bezier(0.65, 0, 0.35, 1) !important;
 }
 
@@ -395,7 +424,7 @@ def interactive_chart(series, kind, title, people=None, average=None, details=No
     if details is not None:
         frame["Details"] = list(details)
         tooltip.append(alt.Tooltip(field="Details", type="nominal"))
-    font = "Manrope, Segoe UI, sans-serif"
+    font = "Inter, Segoe UI, sans-serif"
     text = label_expression(value, series.name, frame[value].abs().max())
     base = alt.Chart(frame).transform_calculate(shown=text)
     if kind == "line":
@@ -848,7 +877,7 @@ LANDING_STYLE = """
 .steps { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 2.2rem; }
 .step { flex: 1 1 200px; padding: 0.9rem 1.1rem; border-radius: 18px; background: rgba(255,255,255,0.45);
         border: 1px solid rgba(255,255,255,0.85); }
-.steps, .steps *, .privacy { font-family: 'Manrope', 'Segoe UI', system-ui, sans-serif !important; }
+.steps, .steps *, .privacy { font-family: 'Inter', 'Segoe UI', system-ui, sans-serif !important; }
 .step b { display: block; color: #1f5fd6; margin-bottom: 0.15rem; }
 .step span { color: #5b7299; font-size: 0.92rem; line-height: 1.45; }
 .privacy { text-align: center; color: #5b7299 !important; font-size: 0.92rem; margin-top: 1.4rem; }

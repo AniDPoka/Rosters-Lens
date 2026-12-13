@@ -117,9 +117,15 @@ These are the point of the project. If a requested change conflicts with one, sa
 
 ## Styling
 
-The look is "liquid glass": frosted translucent panels over a soft blue background, in navy
-`#14315c`, blue `#1f5fd6`, muted `#5b7299` and white. Keep to these colours.
+The look is "liquid glass": frosted see-through white panels with bright white rims, light along the
+top edge, soft shadows, rounded corners and pill buttons, on a plain soft-blue page (`#e4edfc`).
+**No gradients anywhere**: every fill is one flat colour. Font: Inter. Colours: navy `#14315c`,
+blue `#1f5fd6`, muted `#5b7299` and white. Keep to these. The owner wants the glass kept: don't
+flatten it into thin grey borders and opaque white.
 
+- Streamlit 1.67's dropdowns and text boxes are not baseweb: style `[data-testid="stSelectbox"] [role="group"]`,
+  `[data-testid="stMultiSelect"] [data-rac][role="group"]` (its chips are `[data-tag]`) and
+  `[data-testid="stTextInputRootElement"]`. The old `[data-baseweb=...]` rules are kept for other widgets.
 - All CSS is the `STYLE` string at the top of `app.py`.
 - A container becomes a glass panel when its key starts with `glass`, e.g. `st.container(key="glass_chart_0")`.
 - The CSS targets Streamlit 1.67's page structure (`data-testid` names, the `st-key-…` classes).
